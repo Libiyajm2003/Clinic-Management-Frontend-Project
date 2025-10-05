@@ -2,12 +2,11 @@
 
 A comprehensive **Clinic Management System** built with vanilla JavaScript, Bootstrap CSS, and localStorage for data persistence. This system provides role-based access for different healthcare staff members with complete patient management, appointment scheduling, and medical record keeping.
 
-**Developed by **: Preethu, Anjali, Chythra, Libiya
+**Developed by : Preethu, Anjali, Chythra, Libiya**
 
 ## 📋 Table of Contents
 
 - [Features](#-features)
-- [System Architecture](#-system-architecture)
 - [Installation & Setup](#-installation--setup)
 - [User Roles & Access](#-user-roles--access)
 - [File Structure](#-file-structure)
@@ -22,65 +21,8 @@ A comprehensive **Clinic Management System** built with vanilla JavaScript, Boot
 - Single login portal for all staff members
 - Role-based access control
 - Secure session management
-- Password strength validation
+- Password strength validation 
 
-### 👨‍⚕️ **Admin Module**
-- **User Management**: Add, edit, and manage staff members
-- **Role Assignment**: Support for doctors, pharmacists, lab technicians, receptionists
-- **Doctor Configuration**: Specialization and consultation fee setup
-- **Availability Management**: Working days and time slots configuration
-- **Credential Generation**: Auto-generate usernames and secure default passwords
-
-### 🏥 **Receptionist Module**
-- **Patient Registration**: Complete patient profile management with unique ID generation
-- **Appointment Scheduling**: Create appointments with token system and billing
-- **Patient Search**: Advanced search by ID, name, or phone number
-- **Daily Reports**: Comprehensive consultation reports with doctor filtering
-- **Password Security**: Mandatory password change after first login
-
-### 👨‍⚕️ **Doctor Module**
-- **Daily Dashboard**: View today's appointments with patient details and age calculation
-- **Consultation Management**: Complete patient consultation workflow
-- **Medical Records**: Comprehensive patient history with non-editable previous consultations
-- **Prescription System**: Detailed prescription creation with medicines and lab tests
-- **Data Persistence**: All consultation data saved to patient medical history
-
-### 💊 **Pharmacist Module**
-- **Inventory Management**: Complete CRUD operations for medicine inventory
-- **Medicine Tracking**: Name, quantity, and expiry date monitoring
-- **Status Indicators**: Real-time status tracking (Available, Expiring Soon, Expired)
-- **Prescription Integration**: Search and view doctor prescriptions by patient
-- **Medicine Dispensing**: Track medicine distribution and stock levels
-
-### 🔬 **Lab Technician Module**
-- **Test Report Management**: Comprehensive lab test report system
-- **Report Creation**: Detailed test reports with all required medical fields
-- **Result Analysis**: Automatic analysis of test results (Normal, High, Low)
-- **Prescription Integration**: Search doctor prescriptions by patient ID or name
-- **Patient Data Sync**: Auto-fill patient details from central database
-
-## 🏗️ System Architecture
-
-```
-Clinic-CMS/
-├── 📁 Portal/                    # Main application portal
-│   ├── login.html               # Unified authentication portal
-│   ├── admin.html               # Admin dashboard
-│   ├── doctor.html              # Doctor dashboard
-│   ├── receptionist.html        # Receptionist dashboard
-│   ├── pharmacist.html          # Pharmacist dashboard
-│   ├── labtech.html             # Lab technician dashboard
-|   └── 📁 js/                       # JavaScript modules
-│      ├── unified-auth.js         # Authentication system
-│      ├── staff.js                # Staff management
-│      ├── doctor.js               # Doctor functionality
-│      ├── receptionist.js         # Receptionist functionality
-│      ├── pharmacist.js           # Pharmacist functionality
-│      └── lab-technician.js       # Lab technician functionality
-├── 📄 index.html                # Landing page
-├── 📄 appoinment.html          # Appointment management
-└── 📄 README.md                # Documentation
-```
 
 ## 🚀 Installation & Setup
 
@@ -119,24 +61,21 @@ cd Clinic-CMS
 - **Features**: User creation, role assignment, system configuration
 
 ### 👨‍⚕️ **Doctor Access**
-- **Login**: Email assigned by admin (doctor1@123) / Default: `Welcome@123`
+- **Login**: Email assigned by admin - doctor1@clinic.com and password: (doctor1@123) or Default: `Welcome@123`
 - **Responsibilities**: Patient consultations, medical records
 - **Features**: Daily appointments, consultation management, prescription creation
 
 ### 🏥 **Receptionist Access**
-- **Login**: Email assigned by admin (recept1@123) / Default: `Welcome@123`
+- **Login**: Email assigned by admin - recept1@clinic.com and password: (recept1@123) / Default: `Welcome@123`
 - **Responsibilities**: Patient registration, appointment scheduling
 - **Features**: Patient management, appointment booking, daily reports
 
 ### 💊 **Pharmacist Access**
-- **Login**: Email assigned by admin (pharma1@123) / Default: `Welcome@123`
+- **Login**: Email assigned by admin - pharma1@clinic.com and password: (pharma1@123) / Default: `Welcome@123`
 - **Responsibilities**: Medicine inventory, prescription fulfillment
 - **Features**: Medicine management, prescription search, stock tracking
 
-### 🔬 **Lab Technician Access**
-- **Login**: Email assigned by admin / Default: `Welcome@123`
-- **Responsibilities**: Lab test management, report creation
-- **Features**: Test report creation, result analysis, prescription integration
+
 
 ## 💾 Data Storage
 
@@ -251,7 +190,7 @@ updatePatient(patientId, updatedData)
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License
 
 ## 📞 Support
 
