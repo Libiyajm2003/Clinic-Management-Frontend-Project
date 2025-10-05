@@ -2,7 +2,7 @@
 
 A comprehensive **Clinic Management System** built with vanilla JavaScript, Bootstrap CSS, and localStorage for data persistence. This system provides role-based access for different healthcare staff members with complete patient management, appointment scheduling, and medical record keeping.
 
-**Developed by Group 3**: Rejul, Anjali, Chithara, Goldlin, Niyathi
+**Developed by **: Preethu, Anjali, Chythra, Libiya
 
 ## 📋 Table of Contents
 
@@ -119,17 +119,17 @@ cd Clinic-CMS
 - **Features**: User creation, role assignment, system configuration
 
 ### 👨‍⚕️ **Doctor Access**
-- **Login**: Email assigned by admin / Default: `Welcome@123`
+- **Login**: Email assigned by admin (doctor1@123) / Default: `Welcome@123`
 - **Responsibilities**: Patient consultations, medical records
 - **Features**: Daily appointments, consultation management, prescription creation
 
 ### 🏥 **Receptionist Access**
-- **Login**: Email assigned by admin / Default: `Welcome@123`
+- **Login**: Email assigned by admin (recept1@123) / Default: `Welcome@123`
 - **Responsibilities**: Patient registration, appointment scheduling
 - **Features**: Patient management, appointment booking, daily reports
 
 ### 💊 **Pharmacist Access**
-- **Login**: Email assigned by admin / Default: `Welcome@123`
+- **Login**: Email assigned by admin (pharma1@123) / Default: `Welcome@123`
 - **Responsibilities**: Medicine inventory, prescription fulfillment
 - **Features**: Medicine management, prescription search, stock tracking
 
