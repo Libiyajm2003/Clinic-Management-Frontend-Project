@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic CMS - Receptionist Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .hover-bg-light:hover {
+            background-color: rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        #quickSearchDropdown {
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+        
+        .dropdown-header {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .quick-search-item {
+            transition: background-color 0.15s ease-in-out;
+        }
+        
+        .quick-search-item:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+        
+        .navbar .input-group .form-control:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Clinic CMS - Receptionist</a>
+            
+            <!-- Quick Search -->
+            <div class="d-flex flex-grow-1 justify-content-center">
+                <div class="position-relative" style="max-width: 400px; width: 100%;">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="quickSearchInput" placeholder="Quick search patients..." autocomplete="off">
+                        <button class="btn btn-outline-light" type="button" id="quickSearchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    <!-- Quick Search Dropdown -->
+                    <div class="dropdown-menu w-100" id="quickSearchDropdown" style="display: none;">
+                        <div class="dropdown-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Quick Actions</span>
+                                <small class="text-muted">Press Enter to search</small>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Recent Patients Section -->
+                        <div class="px-3 py-2">
+                            <h6 class="dropdown-header text-primary">
+                                <i class="bi bi-clock-history me-1"></i>Recent Patients
+                            </h6>
+                            <div id="recentPatientsList">
+                                <!-- Recent patients will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Patient Lists Section -->
+                        <div class="px-3 py-2">
+                            <h6 class="dropdown-header text-success">
+                                <i class="bi bi-list-ul me-1"></i>Patient Lists
+                            </h6>
+                            <div class="d-grid gap-1">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showAllPatients()">
+                                    <i class="bi bi-people me-1"></i>All Patients
+                                </button>
+                                <button class="btn btn-outline-info btn-sm" onclick="showTodayAppointments()">
+                                    <i class="bi bi-calendar-day me-1"></i>Today's Appointments
+                                </button>
+                                <button class="btn btn-outline-warning btn-sm" onclick="showRecentAppointments()">
+                                    <i class="bi bi-calendar-week me-1"></i>This Week's Appointments
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <!-- Search Results Section -->
+                        <div id="quickSearchResults" class="px-3 py-2" style="display: none;">
+                            <h6 class="dropdown-header text-info">
+                                <i class="bi bi-search me-1"></i>Search Results
+                            </h6>
+                            <div id="quickSearchResultsList">
+                                <!-- Search results will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4" id="receptionistTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="patients-tab" data-bs-toggle="tab" data-bs-target="#patients" type="button" role="tab">Add Patient</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="appointments-tab" data-bs-toggle="tab" data-bs-target="#appointments" type="button" role="tab">Appointments</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="search-tab" data-bs-toggle="tab" data-bs-target="#search" type="button" role="tab">Search Patient</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab">Reports</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab">Change Password</button>
+            </li>
+            
+        </ul>
+
+        <div class="tab-content" id="receptionistTabContent">
+            <!-- Add Patient Tab -->
+            <div class="tab-pane fade show active" id="patients" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Add New Patient</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="patientForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="patientName">Name</label>
+                                    <input type="text" class="form-control" id="patientName" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label" for="patientDob">Date of Birth</label>
+                                    <input type="date" class="form-control" id="patientDob" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label" for="patientGender">Gender</label>
+                                    <select class="form-select" id="patientGender" required>
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="patientPhone">Phone Number</label>
+                                    <input type="tel" class="form-control" id="patientPhone" pattern="^[0-9]{10}$" required>
+                                    <div class="form-text">10 digits</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="patientAddress">Address</label>
+                                    <input type="text" class="form-control" id="patientAddress" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="patientEmail">Email (Optional)</label>
+                                    <input type="email" class="form-control" id="patientEmail">
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-success">Add Patient</button>
+                                <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Tab -->
+            <div class="tab-pane fade" id="appointments" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Create Appointment</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="appointmentForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentPatientId">Patient MMR ID</label>
+                                    <input type="text" class="form-control" id="appointmentPatientId" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentPatientName">Patient Name</label>
+                                    <input type="text" class="form-control" id="appointmentPatientName" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentDoctor">Doctor</label>
+                                    <select class="form-select" id="appointmentDoctor" required>
+                                        <option value="">Select Doctor</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentDate">Appointment Date</label>
+                                    <input type="date" class="form-control" id="appointmentDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentTime">Appointment Time</label>
+                                    <input type="time" class="form-control" id="appointmentTime" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="appointmentType">Type</label>
+                                    <select class="form-select" id="appointmentType" required>
+                                        <option value="">Select</option>
+                                        <option value="OP">Outpatient (OP)</option>
+                                        <option value="IP">Inpatient (IP)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label" for="appointmentNotes">Notes (Optional)</label>
+                                    <textarea class="form-control" id="appointmentNotes" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">Create Appointment</button>
+                                <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Patient Tab -->
+            <div class="tab-pane fade" id="search" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Search Patient</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Search by Patient MMR ID</label>
+                                <input type="text" class="form-control" id="searchById" placeholder="Enter Patient MMR ID">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Search by Name</label>
+                                <input type="text" class="form-control" id="searchByName" placeholder="Enter Name">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Search by Phone</label>
+                                <input type="text" class="form-control" id="searchByPhone" placeholder="Enter Phone">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="searchPatients()">Search</button>
+                        <button class="btn btn-secondary ms-2" onclick="clearSearch()">Clear</button>
+                        
+                        <div class="mt-4">
+                            <h6>Search Results</h6>
+                            <div id="searchResults"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-pane fade" id="reports" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Consultation Reports</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label" for="reportDate">Date</label>
+                                <input type="date" class="form-control" id="reportDate" value="">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="reportDoctor">Filter by Doctor</label>
+                                <select class="form-select" id="reportDoctor">
+                                    <option value="">All Doctors</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="reportDate">&nbsp;</label>
+                                <button class="btn btn-primary d-block" onclick="generateReport()">Generate Report</button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6>Report Summary</h6>
+                            <div id="reportSummary"></div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6>Consultation Details</h6>
+                            <div id="reportDetails"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Change Password Tab -->
+            <div class="tab-pane fade" id="profile" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Change Password</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="passwordChangeForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="currentPassword">Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="newPassword">New Password</label>
+                                    <input type="password" class="form-control" id="newPassword" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-warning">Change Password</button>
+                                <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+                            </div>
+                        </form>
+                        <div id="passwordMessage" class="alert mt-3 d-none" role="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="appointmentModalLabel">Appointment Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Appointment ID:</strong> <span id="modalAppointmentId"></span></p>
+                            <p><strong>Patient MMR ID:</strong> <span id="modalPatientId"></span></p>
+                            <p><strong>Patient Name:</strong> <span id="modalPatientName"></span></p>
+                            <p><strong>Doctor:</strong> <span id="modalDoctor"></span></p>
+                            <p><strong>Specialization:</strong> <span id="modalSpecialization"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+                            <p><strong>Time:</strong> <span id="modalTime"></span></p>
+                            <p><strong>Type:</strong> <span id="modalType"></span></p>
+                            <p><strong>Token:</strong> <span id="modalToken"></span></p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Billing Details</h6>
+                        <div id="modalBillingView">
+                            <p><strong>Consultation Fee:</strong> ₹<span id="modalFee"></span></p>
+                            <p><strong>Total Amount:</strong> ₹<span id="modalTotal"></span></p>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="enableBillingEdit()">Edit Billing</button>
+                        </div>
+                        <div id="modalBillingEdit" class="d-none">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-auto">
+                                    <label class="form-label">Consultation Fee (₹)</label>
+                                    <input type="number" min="0" step="1" class="form-control" id="modalFeeInput">
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="btn btn-success" onclick="saveBillingEdit()">Save</button>
+                                    <button type="button" class="btn btn-secondary ms-2" onclick="cancelBillingEdit()">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="printAppointment()">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Details / Edit Modal -->
+    <div class="modal fade" id="patientModal" tabindex="-1" aria-labelledby="patientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="patientModalLabel">Patient Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="patientEditForm">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Patient MMR ID</label>
+                                <input type="text" class="form-control" id="editPatientId" readonly>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" id="editPatientName" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="editPatientDob" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" id="editPatientGender" required>
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="editPatientPhone" pattern="^[0-9]{10}$" required>
+                                <div class="form-text">10 digits</div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" id="editPatientAddress" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email (Optional)</label>
+                                <input type="email" class="form-control" id="editPatientEmail">
+                            </div>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="badge bg-success d-none" id="patientActiveBadge">Active</span>
+                            <span class="badge bg-secondary d-none" id="patientInactiveBadge">Inactive</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline-danger" id="deactivateBtn" onclick="togglePatientActive()">Deactivate</button>
+                            <button class="btn btn-outline-warning ms-2" onclick="openResetPatientPassword()">Reset Patient Password</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6>Appointments</h6>
+                        <div id="patientAppointments"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-outline-danger me-auto" onclick="deletePatient()">Delete Patient</button>
+                    <button type="button" class="btn btn-primary" onclick="savePatientEdits()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Patient Password Modal -->
+    <div class="modal fade" id="resetPatientPasswordModal" tabindex="-1" aria-labelledby="resetPatientPasswordLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resetPatientPasswordLabel">Reset Patient Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control" id="newPatientPassword">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmNewPatientPassword">
+                    </div>
+                    <div id="resetPatientPasswordMsg" class="d-none"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-warning" onclick="resetPatientPassword()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div class="modal fade" id="passwordChangeModal" tabindex="-1" aria-labelledby="passwordChangeModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="passwordChangeModalLabel">Password Change</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="passwordChangeModalBody">
+            <!-- Message will be inserted here -->
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+    <script src="../js/receptionist.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
